@@ -4799,6 +4799,9 @@ html[lang="ar"] .project-type {
 
 .projects-container {
     padding-bottom: 40px;
+    overflow-anchor: none;         /* folding details must not shift the page: the
+                                      browser's anchoring kept the next project still
+                                      and pushed the button just pressed out of view */
 }
 
 .projects-section {
@@ -4981,7 +4984,8 @@ html[lang="ar"] .project-type {
 /* Details in place. The gap above them lives inside the clipped area, so a closed
    project leaves no strip of padding under its buttons. */
 .project-details-inner {
-    padding-top: 0;
+    padding: 0 6px 6px;            /* room for the focus ring of the bottom button, */
+    margin: 0 -6px;                /* which the clipping box would otherwise cut */
 }
 
 .project-details-inner::before {
@@ -4995,8 +4999,15 @@ article.is-open > .showcase-body > .project-details {
     grid-template-rows: 1fr;
 }
 
+/* While open the button still says "View details" to assistive tech (aria-expanded
+   carries the state); the visible "Show less" is aria-hidden. */
 article.is-open .expand-more {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 article.is-open .expand-less {
@@ -5065,8 +5076,53 @@ html[lang="ar"] .stack-label {
 .project-type,
 .project-tags span,
 .feature-kicker,
-.feature-label {
+.feature-label,
+.project-subhead {
     font-size: 0.75rem;
+}
+
+.projects-section-subtitle {
+    font-size: 1rem;
+}
+
+.pillar div span {
+    font-size: 0.95rem;
+    text-wrap: pretty;
+}
+
+/* A deep link or the bottom button scrolls a project to the top; keep a little air
+   above it (and room for the brief outline). */
+.project-feature-card,
+.work-row,
+.showcase-item {
+    scroll-margin-top: 16px;
+}
+
+/* "This Website" on a phone: plain text, not a full-width box; no slanted Arabic. */
+.project-actions .project-link.project-link-static {
+    width: auto;
+    min-height: 0;
+    justify-content: flex-start;
+}
+
+html[lang="ar"] .project-actions .project-link.project-link-static {
+    font-style: normal;
+}
+
+/* Thumb-sized targets where the pointer is a finger, without changing the look. */
+@media (pointer: coarse) {
+    .projects-section .expand-btn,
+    .collapse-btn {
+        min-height: 44px;
+    }
+}
+
+/* Between phone and laptop the single column would make each screenshot about 480px
+   tall; cap it so the text that follows stays close. */
+@media screen and (min-width: 600px) and (max-width: 999px) {
+    .showcase-shot {
+        max-width: 560px;
+    }
 }
 
 /* No lone word on the last line of a summary or paragraph. */
@@ -5133,6 +5189,12 @@ html[lang="ar"] .stack-label {
     .showcase-item.no-shot {
         grid-template-columns: minmax(0, 1fr);
     }
+
+    /* While a long story is open the picture stays in view beside it. */
+    .showcase-item.is-open .showcase-shot {
+        position: sticky;
+        top: 16px;
+    }
 }
 
 @media screen and (max-width: 600px) {
@@ -5152,7 +5214,7 @@ html[lang="ar"] .stack-label {
     }
 
     .project-stack {
-        font-size: 0.9rem;
+        font-size: 0.95rem;
     }
 
     .work-row {
