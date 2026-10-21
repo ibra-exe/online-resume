@@ -4098,276 +4098,6 @@ html[lang="ar"] .ai-group-label {
     }
 }
 
-/* ---- 7. Projects: an even grid on laptops, details in a dialog ----
-   The first two-column attempt was ragged for two reasons. Cards expanded in place,
-   so one card in a row grew and its neighbour did not. And a section whose card count
-   does not divide by the column count leaves a hole at the end of its last row.
-   On laptops a card now opens in a dialog, so every card stays the same height. The
-   FIRST card of a section widens to soak up the leftover columns, worked out from the
-   card count, so the grid stays gap-free however many projects are added later.
-   Phones keep the single column with in-place expand. */
-.project-grid {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-@media screen and (min-width: 1000px) {
-    .projects-container {
-        max-width: 1180px;
-        align-items: stretch;
-    }
-
-    /* the heading rule runs the width of the grid it introduces */
-    .projects-section-title,
-    .projects-section-subtitle {
-        max-width: none;
-    }
-
-    .project-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        align-items: stretch;
-        margin-bottom: 34px;
-    }
-
-    .project-grid > .project-card {
-        display: flex;
-        flex-direction: column;
-        width: auto;
-        max-width: none;
-        margin: 0;
-        cursor: pointer;
-    }
-
-    /* Two columns: an odd count makes the first card a full-width lead. A lead that
-       wide would be mostly empty with just a title and a summary, so it shows its
-       details in a second column instead of behind a button (see the featured rules
-       below; the script skips the dialog when the details are already visible). */
-    .project-grid > .project-card:first-child:nth-last-child(odd) {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-        grid-template-rows: auto auto auto 1fr;
-        column-gap: 34px;
-        cursor: default;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) > :not(.project-details) {
-        grid-column: 1;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) > .project-details {
-        display: block;
-        grid-column: 2;
-        grid-row: 1 / -1;
-        padding-inline-start: 30px;
-        border-inline-start: 1px solid rgba(183, 102, 255, 0.2);
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) .project-details-inner {
-        padding-top: 0;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) .project-summary {
-        display: block;
-        -webkit-line-clamp: unset;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) > .expand-btn {
-        display: none;
-    }
-
-    /* Summaries clamp to three lines so cards in a row agree on height; the full
-       text is one click away in the dialog. */
-    .project-grid .project-summary {
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    .project-grid .project-details {
-        display: none;
-    }
-
-    .project-grid .expand-btn {
-        margin-top: auto;
-        padding-top: 12px;
-        align-self: flex-start;
-    }
-
-    .project-grid .expand-chevron {
-        display: none;
-    }
-}
-
-@media screen and (min-width: 1320px) {
-    .project-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    /* Undo the two-column rule (span and featured layout), then size the lead card
-       for three columns: 3k+2 cards -> the first spans two; 3k+1 -> the first takes
-       the whole row. Either way it is wide, so it gets the featured layout. */
-    .project-grid > .project-card:first-child:nth-last-child(odd) {
-        grid-column: auto;
-        display: flex;
-        cursor: pointer;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) > .project-details {
-        display: none;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) .project-summary {
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(odd) > .expand-btn {
-        display: inline-flex;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(3n+2),
-    .project-grid > .project-card:first-child:nth-last-child(3n+1) {
-        grid-column: 1 / -1;  /* narrowed to two columns for 3k+2 below */
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-        grid-template-rows: auto auto auto 1fr;
-        column-gap: 34px;
-        cursor: default;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(3n+2) {
-        grid-column: span 2;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(3n+2) > :not(.project-details),
-    .project-grid > .project-card:first-child:nth-last-child(3n+1) > :not(.project-details) {
-        grid-column: 1;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(3n+2) > .project-details,
-    .project-grid > .project-card:first-child:nth-last-child(3n+1) > .project-details {
-        display: block;
-        grid-column: 2;
-        grid-row: 1 / -1;
-        padding-inline-start: 30px;
-        border-inline-start: 1px solid rgba(183, 102, 255, 0.2);
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(3n+2) .project-details-inner,
-    .project-grid > .project-card:first-child:nth-last-child(3n+1) .project-details-inner {
-        padding-top: 0;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(3n+2) .project-summary,
-    .project-grid > .project-card:first-child:nth-last-child(3n+1) .project-summary {
-        display: block;
-        -webkit-line-clamp: unset;
-    }
-
-    .project-grid > .project-card:first-child:nth-last-child(3n+2) > .expand-btn,
-    .project-grid > .project-card:first-child:nth-last-child(3n+1) > .expand-btn {
-        display: none;
-    }
-
-}
-
-/* ---- 7b. Projects, expand in place (laptops) ----
-   The alternative to the dialog: the card the visitor picks takes its whole row
-   and grows to show everything, title across the top, summary on one side and the
-   details on the other, with an X to fold it back. The script locks the card to
-   the row it was in, so the cards that shared that row move below it and no row is
-   left with a hole. Phones keep their in-place accordion. */
-.card-close {
-    display: none;
-}
-
-@media screen and (min-width: 1000px) {
-    .project-grid > .project-card {
-        position: relative;
-    }
-
-    .project-grid > .project-card.expandable.is-open {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-        grid-template-rows: auto auto auto 1fr;
-        column-gap: 40px;
-        padding: 28px 32px 30px;
-        cursor: default;
-        border-color: rgba(183, 102, 255, 0.55);
-        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
-        transform: none;
-    }
-
-    .project-grid > .project-card.expandable.is-open > .project-card-head {
-        grid-column: 1 / -1;
-        grid-row: 1;
-        margin-bottom: 14px;
-        padding-inline-end: 52px;          /* clear of the X */
-    }
-
-    .project-grid > .project-card.expandable.is-open .project-title {
-        font-size: 1.5rem;
-    }
-
-    .project-grid > .project-card.expandable.is-open > .project-outcome,
-    .project-grid > .project-card.expandable.is-open > .project-chips,
-    .project-grid > .project-card.expandable.is-open > .project-summary {
-        grid-column: 1;
-    }
-
-    .project-grid > .project-card.expandable.is-open .project-summary {
-        display: block;
-        -webkit-line-clamp: unset;
-        font-size: 1.05rem;
-        line-height: 1.65;
-    }
-
-    .project-grid > .project-card.expandable.is-open > .project-details {
-        display: block;
-        grid-column: 2;
-        grid-row: 2 / -1;
-        padding-inline-start: 34px;
-        border-inline-start: 1px solid rgba(183, 102, 255, 0.2);
-    }
-
-    .project-grid > .project-card.expandable.is-open .project-details-inner {
-        padding-top: 0;
-    }
-
-    .project-grid > .project-card.expandable.is-open > .expand-btn {
-        display: none;
-    }
-
-    .project-grid > .project-card.expandable.is-open > .card-close {
-        position: absolute;
-        top: 18px;
-        inset-inline-end: 18px;
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        padding: 0;
-        border-radius: 10px;
-        border: 1px solid rgba(183, 102, 255, 0.4);
-        background: rgba(2, 0, 4, 0.28);
-        color: var(--text-color);
-        cursor: pointer;
-        transition: background-color 0.2s, border-color 0.2s;
-    }
-
-    .project-grid > .project-card.expandable.is-open > .card-close:hover {
-        background: rgba(183, 102, 255, 0.2);
-        border-color: rgba(183, 102, 255, 0.7);
-    }
-}
-
 /* ---- 7d. "In progress" tag ----
    The purple chip under a title, the same as an outcome chip, with a dot ahead of
    the words so it reads as a status. Replaces the old "- In Progress 🚧" title
@@ -4391,11 +4121,9 @@ html[lang="ar"] .ai-group-label {
 }
 
 /* ---- 7c. The highlight card (Digital Transformation Strategy) ----
-   The first card of Professional Work, always the full row on laptops, where its
-   details are always open: the vision on one side, four figures on the other, and
-   the three pillars across the full width. Phones and the dialog stack the same
-   blocks. (The full-row rule is this card's own; the count-based lead rules agree
-   with it while Professional Work has an odd number of cards.) */
+   The opener of Professional Work, always open: on laptops the vision on one side,
+   four figures on the other, and the three pillars across the full width. Phones
+   stack the same blocks, figures included. */
 .feature-kicker {
     display: block;
     margin-bottom: 6px;
@@ -4521,7 +4249,7 @@ html[lang="ar"] .project-feature-card .feature-vision {
 }
 
 @media screen and (min-width: 1000px) {
-    .project-grid > .project-card.project-feature-card.expandable {
+    .project-feature-card {
         grid-column: 1 / -1;
         display: grid;
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -4532,37 +4260,30 @@ html[lang="ar"] .project-feature-card .feature-vision {
         border-color: rgba(183, 102, 255, 0.45);
     }
 
-    /* Lift the details' blocks into the card's own grid, so the figures can sit
-       beside the vision and the pillars can run the full width. */
-    .project-grid > .project-card.project-feature-card.expandable > .project-details,
-    .project-grid > .project-card.project-feature-card.expandable .project-details-inner {
-        display: contents;
-    }
-
-    .project-grid > .project-card.project-feature-card.expandable > .project-card-head {
+    .project-feature-card > .project-card-head {
         grid-column: 1;
         grid-row: 1;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable .project-title {
+    .project-feature-card .project-title {
         font-size: 1.8rem;
         letter-spacing: -0.015em;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable > .project-status {
+    .project-feature-card > .project-status {
         grid-column: 1;
         grid-row: 2;
         justify-self: start;
         margin: 10px 0 0;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable > .feature-vision-label {
+    .project-feature-card > .feature-vision-label {
         grid-column: 1;
         grid-row: 3;
         margin-top: 22px;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable > .project-summary {
+    .project-feature-card > .project-summary {
         grid-column: 1;
         grid-row: 4;
         align-self: start;
@@ -4572,7 +4293,7 @@ html[lang="ar"] .project-feature-card .feature-vision {
         line-height: 1.6;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable .feature-figures {
+    .project-feature-card .feature-figures {
         grid-column: 2;
         grid-row: 1 / span 4;
         align-self: center;
@@ -4580,15 +4301,15 @@ html[lang="ar"] .project-feature-card .feature-vision {
         gap: 12px;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable .figure {
+    .project-feature-card .figure {
         padding: 20px 22px 18px;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable .figure-value {
+    .project-feature-card .figure-value {
         font-size: 2.5rem;
     }
 
-    .project-grid > .project-card.project-feature-card.expandable .feature-pillars {
+    .project-feature-card .feature-pillars {
         grid-column: 1 / -1;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px 30px;
@@ -4597,83 +4318,10 @@ html[lang="ar"] .project-feature-card .feature-vision {
         border-top: 1px solid rgba(183, 102, 255, 0.16);
     }
 
-    .project-grid > .project-card.project-feature-card.expandable .feature-pillars .feature-label {
+    .project-feature-card .feature-pillars .feature-label {
         grid-column: 1 / -1;
         margin-bottom: 0;
     }
-
-    .project-grid > .project-card.project-feature-card.expandable > .expand-btn {
-        display: none;
-    }
-}
-
-/* The dialog lives inside the iframe, so its backdrop cannot reach the shell's bar
-   and footer. The page tells the shell when a dialog opens; the shell dims both
-   (opacity, not filter: a filter would make the bar a containing block for the
-   fixed phone nav inside it). */
-html.frame-modal .site-bar,
-html.frame-modal footer {
-    opacity: 0.3;
-    pointer-events: none;
-}
-
-.site-bar,
-footer {
-    transition: opacity 0.2s ease;
-}
-
-/* margin:auto is how the browser centres a modal dialog; the reset at the top of
-   this file zeroes every margin, which left the dialog pinned to the top-left. */
-.project-dialog {
-    margin: auto;
-    width: min(720px, calc(100vw - 48px));
-    max-height: min(84vh, 780px);
-    padding: 28px 28px 24px;
-    border-radius: 16px;
-    border: 1px solid rgba(183, 102, 255, 0.35);
-    background: #140a22;
-    color: var(--text-color);
-    overflow: auto;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-}
-
-.project-dialog::backdrop {
-    background: rgba(2, 0, 4, 0.66);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-}
-
-.project-dialog .project-title {
-    font-size: 1.45rem;
-    padding-inline-end: 70px;          /* clear of the close button */
-    margin-bottom: 10px;
-}
-
-.project-dialog .project-summary {
-    color: var(--muted);
-    margin-bottom: 16px;
-}
-
-.dialog-close {
-    position: absolute;
-    top: 18px;
-    inset-inline-end: 18px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid rgba(183, 102, 255, 0.4);
-    background: transparent;
-    color: var(--text-color);
-    font-family: var(--font-main);
-    font-size: 0.85rem;
-    cursor: pointer;
-}
-
-.dialog-close:hover {
-    background: rgba(183, 102, 255, 0.14);
-}
-
-body.dialog-open {
-    overflow: hidden;
 }
 
 .project-outcome {
@@ -5135,4 +4783,434 @@ html[lang="ar"] .stack-label {
 html[lang="ar"] .project-type {
     font-family: var(--font-main);
     letter-spacing: 0;
+}
+
+/* ---- 12. Projects: open work rows, featured apps, a compact list ----
+   The grid of identical cards with a popup hid three quarters of the page behind
+   fifteen clicks and let card-count arithmetic decide what was featured. Now the
+   strategy brief opens Professional Work and every work project is an open row:
+   what it is and on what, the result, the bullets. In Personal Projects the
+   owner's three picks are featured with a screenshot and their link on the panel,
+   and the rest sit in one compact list. Longer stories open in place from one
+   button and close from either end; nothing else toggles them. */
+:root {
+    color-scheme: dark;            /* scrollbars and form controls follow the page */
+}
+
+.projects-container {
+    padding-bottom: 40px;
+}
+
+.projects-section {
+    width: 100%;
+    max-width: 800px;
+}
+
+.projects-section + .projects-section {
+    margin-top: 64px;
+}
+
+/* Surfaces: the same deep purple panel as every card on the site. */
+.work-list,
+.showcase-item,
+.project-rows {
+    background-color: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* The strategy brief has nothing to click, so it does not lift on hover. */
+.project-feature-card {
+    margin-bottom: 16px;
+    cursor: default;
+}
+
+.project-feature-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.project-feature-card .feature-figures {
+    margin-top: 18px;
+}
+
+/* Work rows */
+.work-row {
+    display: grid;
+    gap: 14px;
+    padding: 22px 20px;
+}
+
+.work-row + .work-row {
+    border-top: 1px solid var(--surface-border);
+}
+
+.work-row .project-title {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.work-head .project-tags {
+    margin-top: 10px;
+}
+
+.work-outcome {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent-strong);
+    text-wrap: balance;
+}
+
+.work-result .project-summary {
+    margin-top: 6px;
+    opacity: 1;
+    color: var(--muted);
+}
+
+.work-row .project-points {
+    font-size: 0.95rem;
+}
+
+.work-row .project-points li:last-child {
+    margin-bottom: 0;
+}
+
+/* Featured personal projects */
+.showcase {
+    display: grid;
+    gap: 16px;
+}
+
+.showcase-item {
+    display: grid;
+    gap: 18px;
+    padding: 16px;
+}
+
+.showcase-shot {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--surface-border);
+    background-color: #0b0614;
+}
+
+.showcase-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.showcase-shot:hover img {
+    transform: scale(1.02);
+}
+
+.showcase-body .project-title {
+    margin: 0 0 8px;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+.showcase-body .project-summary {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.45;
+    opacity: 1;
+}
+
+.showcase-body > .project-description {
+    margin-top: 10px;
+}
+
+.showcase-body > .project-tags {
+    margin-top: 14px;
+}
+
+/* The rest, one row each */
+.project-rows {
+    margin-top: 16px;
+}
+
+.list-row {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+}
+
+.list-row + .list-row {
+    border-top: 1px solid var(--surface-border);
+}
+
+.row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.row-head .project-title {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.row-head .project-chips {
+    margin: 0;
+}
+
+.row-main .project-summary {
+    margin: 0;
+    opacity: 1;
+}
+
+.row-main .project-tags {
+    margin-top: 10px;
+}
+
+.list-row > .project-details {
+    grid-column: 1 / -1;
+}
+
+/* Links and the details button sit together; the link stays the filled action. */
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 16px;
+}
+
+.list-row > .project-actions {
+    margin-top: 2px;
+}
+
+.project-actions .project-link,
+.project-actions .expand-btn {
+    margin-top: 0;
+}
+
+/* "This Website" is a fact, not a control: plain text, not a greyed-out button. */
+.project-actions .project-link.project-link-static,
+.project-actions .project-link.project-link-static:hover {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--muted);
+}
+
+/* Details in place. The gap above them lives inside the clipped area, so a closed
+   project leaves no strip of padding under its buttons. */
+.project-details-inner {
+    padding-top: 0;
+}
+
+.project-details-inner::before {
+    content: "";
+    display: block;
+    height: 14px;
+}
+
+article.is-open > .project-details,
+article.is-open > .showcase-body > .project-details {
+    grid-template-rows: 1fr;
+}
+
+article.is-open .expand-more {
+    display: none;
+}
+
+article.is-open .expand-less {
+    display: inline;
+}
+
+article.is-open .expand-btn .expand-chevron {
+    transform: rotate(180deg);
+}
+
+.collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+    color: var(--accent-strong);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+}
+
+.collapse-btn:hover {
+    color: var(--text-color);
+}
+
+.collapse-btn .expand-chevron {
+    transform: rotate(180deg);
+}
+
+html[lang="ar"] .collapse-btn {
+    font-family: var(--font-main);
+    letter-spacing: 0;
+}
+
+/* A shared link to one project marks it briefly once it scrolls into view. */
+article.is-target {
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+    animation: project-target 2.6s ease-out 0.5s both;
+}
+
+@keyframes project-target {
+    from { outline-color: var(--accent); }
+    to   { outline-color: transparent; }
+}
+
+/* Readable on phones: the old phone rules set details at 12.8-13.6px and the small
+   labels at 10-11.5px. Running text is 16px everywhere, labels never under 12px. */
+.project-description {
+    font-size: 1rem;
+}
+
+.stack-label {
+    font-size: 0.75rem;
+}
+
+html[lang="ar"] .stack-label {
+    font-size: 0.85rem;
+}
+
+.project-outcome,
+.project-type,
+.project-tags span,
+.feature-kicker,
+.feature-label {
+    font-size: 0.75rem;
+}
+
+/* No lone word on the last line of a summary or paragraph. */
+.project-summary,
+.project-description,
+.project-points li {
+    text-wrap: pretty;
+}
+
+.project-title {
+    text-wrap: balance;
+}
+
+@media screen and (min-width: 1000px) {
+    .projects-container {
+        max-width: 1180px;
+        align-items: stretch;
+    }
+
+    .projects-section {
+        max-width: none;
+    }
+
+    .projects-section .projects-section-title,
+    .projects-section .projects-section-subtitle {
+        max-width: none;
+    }
+
+    .projects-section + .projects-section {
+        margin-top: 88px;
+    }
+
+    .project-feature-card {
+        max-width: none;
+        margin: 0 0 16px;
+    }
+
+    .work-row {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1.45fr);
+        align-items: start;
+        gap: 32px;
+        padding: 28px 32px;
+    }
+
+    .showcase-item {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 36px;
+        padding: 24px;
+    }
+
+    /* fixed action column, so the middle column starts at the same x on every row
+       whether the button says Live Demo or Request TestFlight */
+    .list-row {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.55fr) 11.5rem;
+        align-items: start;
+        column-gap: 32px;
+        padding: 24px 32px;
+    }
+
+    .row-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .list-row > .project-actions {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        margin-top: 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .project-list {
+        font-size: 1rem;
+    }
+
+    .project-stack {
+        font-size: 0.95rem;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .project-description,
+    .project-list {
+        font-size: 0.95rem;
+    }
+
+    .project-stack {
+        font-size: 0.9rem;
+    }
+
+    .work-row,
+    .list-row {
+        padding: 18px 16px;
+    }
+
+    .showcase-item {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .showcase-shot img {
+        transition: none;
+    }
+
+    .showcase-shot:hover img {
+        transform: none;
+    }
+
+    article.is-target {
+        animation: none;
+        outline-color: var(--accent);
+    }
 }

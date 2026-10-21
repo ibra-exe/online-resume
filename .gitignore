@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 .cache/
 .replit
+
+# design-review tool output (impeccable, tasteskill)
+.impeccable/
+.taste-skill/
