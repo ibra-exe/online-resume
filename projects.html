@@ -231,52 +231,243 @@
         <h2 class="projects-section-title" id="personal-heading" data-ar="مشاريع شخصية">Personal Projects</h2>
         <p class="projects-section-subtitle" data-ar="أشياء أبنيها لاستكشاف الأفكار وللمتعة.">Things I build to explore ideas and for fun.</p>
 
-        <!-- Featured: the owner's pick, each with a screenshot and its link on the panel.
-             The picture repeats the Live Demo link, so it is hidden from assistive tech
-             and the keyboard; the real link sits in the text. -->
-        <div class="showcase">
-            <article class="showcase-item" id="holocron" aria-labelledby="holocron-title">
-                <a class="showcase-shot" href="https://ibra-exe.github.io/starwars-project-holocron/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="files/shot-holocron.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></a>
+        <!-- Two groups, every project the same panel: the text, then its screenshot
+             (the screenshot repeats the Live Demo link, so it is hidden from assistive
+             tech and the keyboard). A project without a screenshot yet gets the
+             full width for its text. -->
+        <h3 class="group-heading" id="apps-heading" data-ar="تطبيقات وأدوات">Apps &amp; tools</h3>
+        <div class="showcase" role="list" aria-labelledby="apps-heading">
+            <!-- Live Demo but no Source Code link: the repo is private, same as Life OS
+                         below, so a source link would 404 for every visitor. -->
+            <article class="showcase-item no-shot" id="momentum" role="listitem" aria-labelledby="momentum-title">
                 <div class="showcase-body">
-                    <h3 class="project-title" id="holocron-title">Star Wars: Project Holocron</h3>
+                    <h4 class="project-title" id="momentum-title">Momentum</h4>
                     <div class="project-chips">
                         <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><span data-ar="تطبيق ويب">Web App</span></span>
+                        <span class="project-outcome project-status" data-ar="قيد التنفيذ">In progress</span>
                     </div>
-                    <p class="project-summary" data-ar="كل عالَم، وكل أسطورة، في متناول يدك.">Every world, every legend, at your fingertips.</p>
-                    <p class="project-description" data-ar="مشروع Star Wars Holocron منظومة معلومات تفاعلية تجمع معارف عالم Star Wars وحكاياته، وتتيح لك استكشافه كما يفعل فارس الجيداي: عبر خريطة هولوغرافية للمجرّة، وملفات تفصيلية عن الشخصيات، وشبكات الفصائل، وقواعد بيانات الكواكب، والقصص العميقة التي تربطها جميعًا.">The Star Wars Holocron is an interactive lore intelligence system that lets you explore the Star Wars universe the way a Jedi would: through a holographic galaxy map, rich character dossiers, faction networks, planet databases, and the deep lore connecting them all.</p>
+                    <p class="project-summary" data-ar="مشاريعك ومهامك، ومساعد يتولّى عنك الأعمال الرتيبة.">Projects and tasks, with an assistant that does the busywork.</p>
+                    <p class="project-description" data-ar="أداة لإدارة المشاريع مصمّمة للفرق الصغيرة التي تنفّذ أعمالًا لعملائها. خطّط بالمراحل والمهام وحدّد مسؤولًا لكل مهمة، واعرض العمل نفسه في اللوحة أو القائمة أو المخطط الزمني أو التقويم أو لوحة المعلومات. قل للمساعد «أجّل الفواتير إلى يوم الاثنين» فيتمّ ذلك فورًا، مع إمكانية التراجع. ولكل مشروع سجلّ مستجدات خاص به، وتكتب لك ميزة «إعداد التحديثات» مسودة تقريرك. ثنائية اللغة بالكامل بالعربية والإنجليزية، وتضم 15 سمة.">A project manager for small teams doing client work. Plan with milestones, tasks and owners, and view the same work as a board, list, timeline, calendar or dashboard. Tell the assistant “Push the invoices to Monday” and it’s done, with undo. Each project keeps a thread of updates, and Prepare updates drafts your report. Fully bilingual in English and Arabic, with 15 themes.</p>
                     <div class="project-tags">
+                        <span>Next.js</span>
                         <span>React</span>
                         <span>TypeScript</span>
-                        <span>Vite</span>
-                        <span>Three.js</span>
-                        <span>Tailwind CSS</span>
-                        <span>GitHub Pages</span>
+                        <span>Prisma</span>
+                        <span>Neon</span>
+                        <span>Vercel</span>
+                        <span>Claude</span>
                     </div>
                     <div class="project-actions">
-                        <a href="https://ibra-exe.github.io/starwars-project-holocron/" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
-                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="holocron-details" aria-describedby="holocron-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        <a href="https://momentum-ibra.vercel.app" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="momentum-details" aria-describedby="momentum-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
                     </div>
-                    <div class="project-details" id="holocron-details">
+                    <div class="project-details" id="momentum-details">
                         <div class="project-details-inner">
-                            <p class="project-description" data-ar="تجوّل في خريطة حيّة ثلاثية الأبعاد للمجرّة، بأذرعها الحلزونية ومسارات الفضاء الفائق ومواقع الكواكب المعتمدة رسميًا. قرّب الخريطة لترى تفاصيل أسطح الكواكب، وأظهر مناطق المجرّة أو أخفِها، وتتبّع الروابط بين العوالم. وتعمّق في مداخل مفصّلة عن الشخصيات والأجناس والفصائل والسفن والأسلحة والقطع الأثرية، كلها مترابطة ومرتّبة حسب الحقبة وجانب القوة والأهمية. وسواء كنت ترصد صعود الإمبراطورية، أو ترسم خريطة الحافة الخارجية، أو تدرس عوالم السيث القديمة، فكل شيء على بُعد نقرة واحدة.">Navigate a living 3D galaxy map with spiral arms, hyperspace routes, and canonical planet positions. Zoom in to see planet textures, toggle galactic regions, and trace the connections between worlds. Dive into detailed entries for characters, species, factions, ships, weapons, and artifacts, all cross-referenced and organized by era, alignment, and importance. Whether you’re tracking the rise of the Empire, mapping the Outer Rim, or studying ancient Sith worlds, everything is one tap away.</p>
-                            <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
                             <ul class="project-stack">
-                                <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span data-ar="React و TypeScript، ببنية قائمة على المكوّنات">React and TypeScript, component-driven</span></li>
-                                <li><span class="stack-label" data-ar="البناء">Build</span><span data-ar="Vite، أداة بناء سريعة">Vite, fast build tooling</span></li>
-                                <li><span class="stack-label" data-ar="الخريطة ثلاثية الأبعاد">3D map</span><span data-ar="Three.js و react-force-graph-3d، وتُرسم عبر WebGL">Three.js and react-force-graph-3d, rendered with WebGL</span></li>
-                                <li><span class="stack-label" data-ar="التنسيق">Styling</span><span data-ar="Tailwind CSS، مع سمة داكنة مخصّصة بطابع Star Wars">Tailwind CSS, custom Star Wars dark theme</span></li>
-                                <li><span class="stack-label" data-ar="البيانات">Data</span><span data-ar="ملفات بيانات TypeScript ثابتة، بلا واجهة خلفية، وبتحميل فوري">Static TypeScript data files, no backend, instant load</span></li>
-                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span data-ar="GitHub Pages، والنشر عبر GitHub Actions">GitHub Pages, deployed via GitHub Actions</span></li>
+                                <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span>Next.js 16, React 19, TypeScript</span></li>
+                                <li><span class="stack-label" data-ar="قاعدة البيانات">Database</span><span>Prisma, Neon Postgres</span></li>
+                                <li><span class="stack-label" data-ar="الذكاء الاصطناعي">AI</span><span>Claude (Anthropic API)</span></li>
+                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Vercel</span></li>
                             </ul>
-                            <button type="button" class="collapse-btn" aria-controls="holocron-details" aria-describedby="holocron-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                            <button type="button" class="collapse-btn" aria-controls="momentum-details" aria-describedby="momentum-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
                         </div>
                     </div>
                 </div>
             </article>
-            <article class="showcase-item" id="pixelator" aria-labelledby="pixelator-title">
+            <article class="showcase-item no-shot" id="life-os" role="listitem" aria-labelledby="life-os-title">
+                <div class="showcase-body">
+                    <h4 class="project-title" id="life-os-title">Life OS</h4>
+                    <div class="project-chips">
+                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><span data-ar="تطبيق ويب">Web App</span></span>
+                    </div>
+                    <p class="project-summary" data-ar="حوّل أهدافك إلى عادات ومهام يومية، وارتقِ بحياتك مستوى بعد مستوى مع مدرّب ذكي.">Turn your goals into daily habits and quests, and level up your life with an AI coach.</p>
+                    <p class="project-description" data-ar="يحوّل Life OS أهدافك إلى عادات ومهام يومية. وكل ما تُنجزه يكسبك نقاط خبرة، ويُبقي سلسلتك حيّة، ويرفع مستواك.">Life OS turns your goals into daily habits and quests. Every check-off earns XP, keeps your streak alive and levels you up.</p>
+                    <div class="project-tags">
+                        <span>Next.js</span>
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>Tailwind CSS</span>
+                        <span>Supabase</span>
+                        <span>Claude</span>
+                        <span>Vercel</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://ibra-life-os.vercel.app" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="life-os-details" aria-describedby="life-os-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                    </div>
+                    <div class="project-details" id="life-os-details">
+                        <div class="project-details-inner">
+                            <p class="project-description" data-ar="يكتب لك مدرّبك الذكي مهام جديدة كل يوم، ويبني خطة تمارينك وتغذيتك. ويتابع قسم «المال» مصروفاتك وفواتيرك وصافي ثروتك، ويُبقي قسم «التذكيرات» أعياد الميلاد والمواعيد أمام عينيك.">Your AI coach writes fresh quests every day and builds your workout and nutrition plan. Money tracks spending, bills and net worth, and Reminders keeps birthdays and appointments in view.</p>
+                            <p class="project-description" data-ar="بالعربية والإنجليزية، ومتزامن بين أجهزتك.">In English and Arabic, synced across your devices.</p>
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
+                            <ul class="project-stack">
+                                <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span>Next.js 14, React 18, TypeScript</span></li>
+                                <li><span class="stack-label" data-ar="التنسيق">Styling</span><span>Tailwind CSS</span></li>
+                                <li><span class="stack-label" data-ar="الواجهة الخلفية">Backend</span><span data-ar="Supabase (الحسابات، و Postgres مع أمان على مستوى الصفوف، والمزامنة السحابية)">Supabase (accounts, Postgres with row-level security, cloud sync)</span></li>
+                                <li><span class="stack-label" data-ar="الذكاء الاصطناعي">AI</span><span>Claude (Anthropic API)</span></li>
+                                <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="تطبيق PWA قابل للتثبيت">Installable PWA</span></li>
+                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Vercel</span></li>
+                            </ul>
+                            <button type="button" class="collapse-btn" aria-controls="life-os-details" aria-describedby="life-os-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <!-- Request TestFlight, not a store link: the app is on TestFlight, not the
+                         App Store. target="_top" is load-bearing for exactly the reason the Contact
+                         page documents — this runs inside the shell's iframe, and iOS Safari drops a
+                         mailto: handed off from a subframe, so the tap would silently do nothing.
+                         _blank, which every other project link uses, would not save it. -->
+            <article class="showcase-item no-shot" id="ember" role="listitem" aria-labelledby="ember-title">
+                <div class="showcase-body">
+                    <h4 class="project-title" id="ember-title">Ember</h4>
+                    <div class="project-chips">
+                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><span data-ar="تطبيق iOS">iOS App</span></span>
+                        <span class="project-outcome project-status" data-ar="قيد التنفيذ">In progress</span>
+                    </div>
+                    <p class="project-summary" data-ar="مكان هادئ تضع فيه ما تودّ العودة إليه لاحقًا: روابط ومنتجات ومقاطع وملاحظات وأماكن.">A quiet place to put down things you want to come back to later: links, products, videos, notes, places.</p>
+                    <p class="project-description" data-ar="تطبيق Ember ركن هادئ للروابط والمنتجات والمقاطع والملاحظات التي تودّ العودة إليها. احفظ من أي تطبيق عبر زر المشاركة، ويتولّى Ember تصنيف كل عنصر عنك. وكلما وضعت فيه شيئًا، ازدادت ناره الهادئة توهّجًا.">Ember is a calm place for the links, products, videos and notes you want to come back to. Save from any app with Share, and Ember sorts each one for you. A quiet fire grows as you put things down.</p>
+                    <div class="project-tags">
+                        <span>Swift</span>
+                        <span>SwiftUI</span>
+                        <span>SwiftData</span>
+                        <span>iOS</span>
+                        <span data-ar="ملحق المشاركة">Share Extension</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="mailto:contact@ibra.technology?subject=Ember%20-%20TestFlight%20Request&amp;body=Hi%20Ibrahim%2C%0A%0AI%27d%20like%20to%20try%20Ember%20on%20TestFlight.%0A%0AApple%20ID%20email%3A%0ADevice%20%2F%20iOS%20version%3A%0A%0AThanks" class="project-link" target="_top" data-ar="طلب TestFlight">Request TestFlight</a>
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="ember-details" aria-describedby="ember-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                    </div>
+                    <div class="project-details" id="ember-details">
+                        <div class="project-details-inner">
+                            <p class="project-description" data-ar="لا حساب، ولا إعلانات، ولا تتبّع. كل شيء يبقى على جهازك.">No account, no ads, no tracking. Everything stays on your iPhone.</p>
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
+                            <ul class="project-stack">
+                                <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="تطبيق iOS أصلي بلغة Swift وإطار SwiftUI">Swift and SwiftUI, native iOS</span></li>
+                                <li><span class="stack-label" data-ar="البيانات">Data</span><span data-ar="تُحفظ عبر SwiftData على جهازك فقط">SwiftData, stored only on your iPhone</span></li>
+                                <li><span class="stack-label" data-ar="الحفظ">Saving</span><span data-ar="ملحق المشاركة في iOS">iOS Share extension</span></li>
+                                <li><span class="stack-label" data-ar="الواجهة الخلفية">Backend</span><span data-ar="لا توجد، ولا يعتمد التطبيق على أي مكتبات خارجية">None, and no third-party dependencies</span></li>
+                            </ul>
+                            <button type="button" class="collapse-btn" aria-controls="ember-details" aria-describedby="ember-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="showcase-item" id="swift-comprehension" role="listitem" aria-labelledby="swift-comprehension-title">
+                <a class="showcase-shot" href="https://ibra-exe.github.io/swift-comprehension-aptitude/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="files/shot-swift.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></a>
+                <div class="showcase-body">
+                    <h4 class="project-title" id="swift-comprehension-title">Swift Comprehension Practice</h4>
+                    <div class="project-chips">
+                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><span data-ar="تطبيق ويب">Web App</span></span>
+                    </div>
+                    <p class="project-summary" data-ar="تطبيق تدريبي لاختبار القدرات Saville Swift Comprehension.">A practice app for the Saville Swift Comprehension aptitude test.</p>
+                    <p class="project-description" data-ar="يضم ثلاثة أنواع من الأقسام المؤقّتة: الاستدلال اللفظي، والاستدلال العددي، وتدقيق الأخطاء، وهو مصمّم لتدريب الدقة تحت ضغط الوقت.">It features three timed section types, Verbal Reasoning, Numerical Reasoning, and Error Checking, built to train accuracy under time pressure.</p>
+                    <div class="project-tags">
+                        <span>JavaScript</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>GitHub Pages</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://ibra-exe.github.io/swift-comprehension-aptitude/" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="swift-comprehension-details" aria-describedby="swift-comprehension-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                    </div>
+                    <div class="project-details" id="swift-comprehension-details">
+                        <div class="project-details-inner">
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
+                            <ul class="project-stack">
+                                <li><span class="stack-label" data-ar="الأساس">Core</span><span data-ar="Vanilla JavaScript و HTML و CSS، بلا إطار عمل ولا أدوات بناء">Vanilla JavaScript, HTML and CSS, no framework, no build step</span></li>
+                                <li><span class="stack-label" data-ar="البيانات">Data</span><span data-ar="بنوك أسئلة ثابتة، وتُحفظ النتائج في متصفحك">Static question banks, with results saved in your browser</span></li>
+                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>GitHub Pages</span></li>
+                            </ul>
+                            <button type="button" class="collapse-btn" aria-controls="swift-comprehension-details" aria-describedby="swift-comprehension-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="showcase-item" id="online-resume" role="listitem" aria-labelledby="online-resume-title">
+                <div class="showcase-shot" aria-hidden="true"><img src="files/shot-online-resume.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></div>
+                <div class="showcase-body">
+                    <h4 class="project-title" id="online-resume-title" data-ar="السيرة الذاتية الإلكترونية">Online Resume</h4>
+                    <div class="project-chips">
+                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-ar="موقع إلكتروني">Website</span></span>
+                    </div>
+                    <p class="project-summary" data-ar="الموقع الذي تتصفّحه الآن: سيرتي الذاتية، بنيتُها من الصفر بلغتين.">The site you’re on: my CV, built from scratch in two languages.</p>
+                    <p class="project-description" data-ar="سيرة ذاتية سريعة بلغتين، بُنيت دون أي إطار عمل. وعند التبديل إلى العربية، ينقلب الموقع كله ليُقرأ من اليمين إلى اليسار، حتى تأثير الآلة الكاتبة. عدّاد الخبرة يتقدّم ثانيةً بثانية، ولكل صفحة رابطها الخاص القابل للمشاركة، وملف سيرتي الذاتية وبطاقة تواصلي على بُعد نقرة واحدة.">A fast, bilingual resume with no framework behind it. Switch to Arabic and the whole site flips to right-to-left, typewriter and all. The experience counter ticks by the second, every page has its own shareable link, and the CV and contact card are one tap away.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>GitHub Pages</span>
+                        <span data-ar="العربية والإنجليزية">English &amp; Arabic</span>
+                    </div>
+                    <div class="project-actions">
+                        <span class="project-link project-link-static" data-ar="هذا الموقع">This Website</span>
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="online-resume-details" aria-describedby="online-resume-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                    </div>
+                    <div class="project-details" id="online-resume-details">
+                        <div class="project-details-inner">
+                            <p class="project-description" data-ar="تفضّله ساكنًا؟ زرّ واحد يوقف الخلفية والحركة.">Prefer it still? One switch turns off the background and animation.</p>
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
+                            <ul class="project-stack">
+                                <li><span class="stack-label" data-ar="الأساس">Core</span><span data-ar="HTML و CSS و Vanilla JavaScript، بلا إطار عمل ولا أدوات بناء">HTML, CSS and Vanilla JavaScript, no framework, no build step</span></li>
+                                <li><span class="stack-label" data-ar="اللغات">Languages</span><span data-ar="العربية والإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار">English and Arabic, with full right-to-left support</span></li>
+                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span data-ar="GitHub Pages على نطاق مخصّص">GitHub Pages, on a custom domain</span></li>
+                            </ul>
+                            <button type="button" class="collapse-btn" aria-controls="online-resume-details" aria-describedby="online-resume-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <h3 class="group-heading" id="games-heading" data-ar="ألعاب وهوايات">Games &amp; hobbies</h3>
+        <div class="showcase" role="list" aria-labelledby="games-heading">
+            <article class="showcase-item" id="called-out" role="listitem" aria-labelledby="called-out-title">
+                <a class="showcase-shot" href="https://called-out-game.web.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="files/shot-called-out.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></a>
+                <div class="showcase-body">
+                    <h4 class="project-title" id="called-out-title">Called Out</h4>
+                    <div class="project-chips">
+                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6.5 12h4M8.5 10v4M15 11h.01M17.5 13h.01"/></svg><span data-ar="لعبة">Game</span></span>
+                    </div>
+                    <p class="project-summary" data-ar="مين أكثر واحد… ينفضح؟ النسخة الأقوى من لعبة «مين أكثر واحد…؟».">Who’s most likely to… get called out? The ultimate “who’s most likely to” game.</p>
+                    <p class="project-description" data-ar="اجمعوا الشلّة، وأمسكوا هواتفكم، واكتشفوا ما يفكّر فيه الجميع حقًا. يفتح أحدكم غرفة، وينضم الباقون بكود الغرفة أو بمسح الـ QR، بلا تثبيت أي تطبيق وبلا حسابات. في كل جولة يظهر سؤال «مين أكثر واحد…؟» على كل الشاشات، وتصوّتون جميعًا للصديق الذي ينطبق عليه السؤال أكثر من غيره. شاهدوا الأصوات تنكشف لحظة بلحظة، وتوّجوا بطل الجولة، وفي النهاية يخرج كل لاعب بلقب يصف شخصيته، لقبٍ لم يطلبه قطّ.">Gather your crew, grab your phones, and find out what everyone really thinks. One person starts a room, everyone else joins by code or QR, no app install, no accounts. Each round, a “Who’s most likely to…” question pops up on every screen and you all vote on the friend who fits best. Watch the votes reveal live, crown the round’s winner, and at the end each player walks away with a personality title they definitely didn’t ask for.</p>
+                    <div class="project-tags">
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>Vite</span>
+                        <span>Tailwind CSS</span>
+                        <span>Firebase</span>
+                        <span>PWA</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://called-out-game.web.app" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="called-out-details" aria-describedby="called-out-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                    </div>
+                    <div class="project-details" id="called-out-details">
+                        <div class="project-details-inner">
+                            <p class="project-description" data-ar="قرابة 980 سؤالًا في 10 تصنيفات. ثنائية اللغة بالكامل بالعربية والإنجليزية (مع دعم الكتابة من اليمين إلى اليسار)، ومعها موسيقى ومؤثرات صوتية وقصاصات ملوّنة تتطاير احتفالًا بالفائزين. أضفها إلى شاشتك الرئيسية لتعمل كأنها تطبيق أصلي.">~980 questions across 10 categories. Fully bilingual in English and Arabic (with right-to-left support), plus music, sound effects, and confetti for the winners. Add it to your home screen and it plays like a native app.</p>
+                            <p class="project-description" data-ar="سريعة. فوضوية. صريحة أكثر مما ينبغي بقليل. 🎤">Fast. Chaotic. A little too honest. 🎤</p>
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
+                            <ul class="project-stack">
+                                <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span data-ar="React 18 و TypeScript، وبُنيت باستخدام Vite 5">React 18 and TypeScript, built with Vite 5</span></li>
+                                <li><span class="stack-label" data-ar="التنسيق">Styling</span><span>Tailwind CSS</span></li>
+                                <li><span class="stack-label" data-ar="اللعب الجماعي">Multiplayer</span><span data-ar="Firebase Realtime Database، وكل الهواتف متزامنة لحظيًا">Firebase Realtime Database, every phone synced in real time</span></li>
+                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Firebase Hosting</span></li>
+                                <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="React Router، مع تقسيم الشيفرة، وتطبيق PWA قابل للتثبيت بهيكل جاهز للعمل دون اتصال">React Router, code-split, installable PWA with an offline-ready app shell</span></li>
+                                <li><span class="stack-label" data-ar="الإضافات">Extras</span><span data-ar="html5-qrcode و qrcode.react للانضمام عبر QR، و canvas-confetti للاحتفالات">html5-qrcode and qrcode.react for QR join, canvas-confetti for celebrations</span></li>
+                                <li><span class="stack-label" data-ar="اللغات">Languages</span><span data-ar="طبقة i18n مخصّصة للإنجليزية والعربية باللهجة السعودية، مع دعم كامل للكتابة من اليمين إلى اليسار">Custom i18n layer with full RTL support (English and Saudi Arabic)</span></li>
+                            </ul>
+                            <button type="button" class="collapse-btn" aria-controls="called-out-details" aria-describedby="called-out-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="showcase-item" id="pixelator" role="listitem" aria-labelledby="pixelator-title">
                 <a class="showcase-shot" href="https://ibra-exe.github.io/pixelator/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="files/shot-pixelator.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></a>
                 <div class="showcase-body">
-                    <h3 class="project-title" id="pixelator-title">Pixelator</h3>
+                    <h4 class="project-title" id="pixelator-title">Pixelator</h4>
                     <div class="project-chips">
                         <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6.5 12h4M8.5 10v4M15 11h.01M17.5 13h.01"/></svg><span data-ar="لعبة">Game</span></span>
                     </div>
@@ -297,7 +488,7 @@
                             <p class="project-description" data-ar="كوّن مجموعة ألوانك الخاصة من ست خانات أثناء العمل، ولوّن الخلفية وخطوط الشبكة بما يناسب رسمتك، وتنقّل ذهابًا وإيابًا في سجل خطواتك كلما جاء خطّ في غير مكانه. وحين تنتهي، تكفي نقرة واحدة لحفظ تحفتك على جهازك مباشرة بصيغة PNG.">Build a custom six-slot palette as you work, tint the background and grid lines to whatever suits your piece, and step backwards and forwards through your history whenever a stroke doesn’t land. When it’s finished, one tap saves your masterpiece straight to your device as a PNG.</p>
                             <p class="project-description" data-ar="ولن ترسم في صمت. فمشغّل موسيقى chiptune المدمج يشغّل أربع مقطوعات بالتناوب، بينما يرقص MegaMan بجانب لوحتك، إلى أن تضغط زر «Erase All» فيشحن مدفعه ويطلق قذيفة تمسح اللوحة بالكامل.">And you won’t be working in silence. A built-in chiptune player keeps four tracks on rotation while MegaMan dances along beside your canvas, until you hit Erase All and he charges up and blasts the whole thing clean.</p>
                             <p class="project-description" data-ar="وهناك أيضًا MegaMan آخر يختبئ في مكان ما على الشاشة. اعثر عليه واظفر بحياة إضافية.">There’s also a hidden MegaMan somewhere on the screen. Find him and claim your 1-Up.</p>
-                            <h4 class="project-subhead" data-ar="المزايا">Features</h4>
+                            <h5 class="project-subhead" data-ar="المزايا">Features</h5>
                             <ul class="project-list">
                                 <li data-ar="انقر أو اسحب لترسم خطوطًا سلسة بلا فراغات">Click or drag to paint smooth, gap-free strokes</li>
                                 <li data-ar="دعم كامل للّمس، مصمّم للهواتف والأجهزة اللوحية">Full touch support, built for phones and tablets</li>
@@ -307,7 +498,7 @@
                                 <li data-ar="تصدير بصيغة PNG بنقرة واحدة">One-tap PNG export</li>
                                 <li data-ar="مشغّل chiptune بأربع مقطوعات مع التحكّم في مستوى الصوت">Four-track chiptune player with volume control</li>
                             </ul>
-                            <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
                             <ul class="project-stack">
                                 <li><span class="stack-label" data-ar="الأساس">Core</span><span data-ar="Vanilla JavaScript (ES2020+) و HTML5 و CSS3، بلا إطار عمل ولا أدوات بناء">Vanilla JavaScript (ES2020+), HTML5 and CSS3, no framework, no build step</span></li>
                                 <li><span class="stack-label" data-ar="تخطيط الصفحة">Layout</span><span data-ar="CSS Grid و Flexbox، بتصميم متجاوب من 320px حتى الشاشات العريضة">CSS Grid and Flexbox, responsive from 320px to widescreen</span></li>
@@ -322,281 +513,84 @@
                     </div>
                 </div>
             </article>
-            <article class="showcase-item" id="swift-comprehension" aria-labelledby="swift-comprehension-title">
-                <a class="showcase-shot" href="https://ibra-exe.github.io/swift-comprehension-aptitude/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="files/shot-swift.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></a>
+            <article class="showcase-item" id="holocron" role="listitem" aria-labelledby="holocron-title">
+                <a class="showcase-shot" href="https://ibra-exe.github.io/starwars-project-holocron/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="files/shot-holocron.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"></a>
                 <div class="showcase-body">
-                    <h3 class="project-title" id="swift-comprehension-title">Swift Comprehension Practice</h3>
+                    <h4 class="project-title" id="holocron-title">Star Wars: Project Holocron</h4>
                     <div class="project-chips">
                         <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><span data-ar="تطبيق ويب">Web App</span></span>
                     </div>
-                    <p class="project-summary" data-ar="تطبيق تدريبي لاختبار القدرات Saville Swift Comprehension.">A practice app for the Saville Swift Comprehension aptitude test.</p>
-                    <p class="project-description" data-ar="يضم ثلاثة أنواع من الأقسام المؤقّتة: الاستدلال اللفظي، والاستدلال العددي، وتدقيق الأخطاء، وهو مصمّم لتدريب الدقة تحت ضغط الوقت.">It features three timed section types, Verbal Reasoning, Numerical Reasoning, and Error Checking, built to train accuracy under time pressure.</p>
+                    <p class="project-summary" data-ar="كل عالَم، وكل أسطورة، في متناول يدك.">Every world, every legend, at your fingertips.</p>
+                    <p class="project-description" data-ar="مشروع Star Wars Holocron منظومة معلومات تفاعلية تجمع معارف عالم Star Wars وحكاياته، وتتيح لك استكشافه كما يفعل فارس الجيداي: عبر خريطة هولوغرافية للمجرّة، وملفات تفصيلية عن الشخصيات، وشبكات الفصائل، وقواعد بيانات الكواكب، والقصص العميقة التي تربطها جميعًا.">The Star Wars Holocron is an interactive lore intelligence system that lets you explore the Star Wars universe the way a Jedi would: through a holographic galaxy map, rich character dossiers, faction networks, planet databases, and the deep lore connecting them all.</p>
                     <div class="project-tags">
-                        <span>JavaScript</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>Vite</span>
+                        <span>Three.js</span>
+                        <span>Tailwind CSS</span>
                         <span>GitHub Pages</span>
                     </div>
                     <div class="project-actions">
-                        <a href="https://ibra-exe.github.io/swift-comprehension-aptitude/" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
-                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="swift-comprehension-details" aria-describedby="swift-comprehension-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        <a href="https://ibra-exe.github.io/starwars-project-holocron/" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="holocron-details" aria-describedby="holocron-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
                     </div>
-                    <div class="project-details" id="swift-comprehension-details">
+                    <div class="project-details" id="holocron-details">
                         <div class="project-details-inner">
-                            <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
+                            <p class="project-description" data-ar="تجوّل في خريطة حيّة ثلاثية الأبعاد للمجرّة، بأذرعها الحلزونية ومسارات الفضاء الفائق ومواقع الكواكب المعتمدة رسميًا. قرّب الخريطة لترى تفاصيل أسطح الكواكب، وأظهر مناطق المجرّة أو أخفِها، وتتبّع الروابط بين العوالم. وتعمّق في مداخل مفصّلة عن الشخصيات والأجناس والفصائل والسفن والأسلحة والقطع الأثرية، كلها مترابطة ومرتّبة حسب الحقبة وجانب القوة والأهمية. وسواء كنت ترصد صعود الإمبراطورية، أو ترسم خريطة الحافة الخارجية، أو تدرس عوالم السيث القديمة، فكل شيء على بُعد نقرة واحدة.">Navigate a living 3D galaxy map with spiral arms, hyperspace routes, and canonical planet positions. Zoom in to see planet textures, toggle galactic regions, and trace the connections between worlds. Dive into detailed entries for characters, species, factions, ships, weapons, and artifacts, all cross-referenced and organized by era, alignment, and importance. Whether you’re tracking the rise of the Empire, mapping the Outer Rim, or studying ancient Sith worlds, everything is one tap away.</p>
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
                             <ul class="project-stack">
-                                <li><span class="stack-label" data-ar="الأساس">Core</span><span data-ar="Vanilla JavaScript و HTML و CSS، بلا إطار عمل ولا أدوات بناء">Vanilla JavaScript, HTML and CSS, no framework, no build step</span></li>
-                                <li><span class="stack-label" data-ar="البيانات">Data</span><span data-ar="بنوك أسئلة ثابتة، وتُحفظ النتائج في متصفحك">Static question banks, with results saved in your browser</span></li>
-                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>GitHub Pages</span></li>
+                                <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span data-ar="React و TypeScript، ببنية قائمة على المكوّنات">React and TypeScript, component-driven</span></li>
+                                <li><span class="stack-label" data-ar="البناء">Build</span><span data-ar="Vite، أداة بناء سريعة">Vite, fast build tooling</span></li>
+                                <li><span class="stack-label" data-ar="الخريطة ثلاثية الأبعاد">3D map</span><span data-ar="Three.js و react-force-graph-3d، وتُرسم عبر WebGL">Three.js and react-force-graph-3d, rendered with WebGL</span></li>
+                                <li><span class="stack-label" data-ar="التنسيق">Styling</span><span data-ar="Tailwind CSS، مع سمة داكنة مخصّصة بطابع Star Wars">Tailwind CSS, custom Star Wars dark theme</span></li>
+                                <li><span class="stack-label" data-ar="البيانات">Data</span><span data-ar="ملفات بيانات TypeScript ثابتة، بلا واجهة خلفية، وبتحميل فوري">Static TypeScript data files, no backend, instant load</span></li>
+                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span data-ar="GitHub Pages، والنشر عبر GitHub Actions">GitHub Pages, deployed via GitHub Actions</span></li>
                             </ul>
-                            <button type="button" class="collapse-btn" aria-controls="swift-comprehension-details" aria-describedby="swift-comprehension-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                            <button type="button" class="collapse-btn" aria-controls="holocron-details" aria-describedby="holocron-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="showcase-item no-shot" id="unmasked" role="listitem" aria-labelledby="unmasked-title">
+                <div class="showcase-body">
+                    <h4 class="project-title" id="unmasked-title">Unmasked</h4>
+                    <div class="project-chips">
+                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6.5 12h4M8.5 10v4M15 11h.01M17.5 13h.01"/></svg><span data-ar="لعبة">Game</span></span>
+                        <span class="project-outcome project-status" data-ar="قيد التنفيذ">In progress</span>
+                    </div>
+                    <p class="project-summary" data-ar="لعبة جماعية رقمية لسحب البطاقات تساعد الناس على التواصل.">A digital card-pulling party game to help people connect.</p>
+                    <p class="project-description" data-ar="لعبة بطاقات حوارية للمجموعات التي تريد تجاوز الأحاديث السطحية. اسحبوا من ثلاث مجموعات بطاقات («تكسير الجليد» و«اعترافات» و«أسئلة عميقة») تضم 450 سؤالًا. مرّروا الهاتف بينكم، وتناوبوا على اللعب، ودعوا البطاقات تُشعل الأحاديث الحقيقية. ولّدوا أسئلة جديدة بالذكاء الاصطناعي، واحتفظوا بسجل لكل جلسة، والعبوا بالعربية أو الإنجليزية.">A conversation card game for groups who want to skip the small talk. Draw from three decks (Icebreakers, Confessions, and Getting Deep) across 450 questions. Pass the phone around, take turns, and let the cards spark the real conversations. Generate fresh questions with AI, track every session, and play in English or Arabic.</p>
+                    <div class="project-tags">
+                        <span>Next.js</span>
+                        <span>React</span>
+                        <span>TypeScript</span>
+                        <span>Tailwind CSS</span>
+                        <span>Supabase</span>
+                        <span>Claude</span>
+                        <span>Vercel</span>
+                    </div>
+                    <div class="project-actions">
+                        <button type="button" class="expand-btn" aria-expanded="false" aria-controls="unmasked-details" aria-describedby="unmasked-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
+                    </div>
+                    <div class="project-details" id="unmasked-details">
+                        <div class="project-details-inner">
+                            <h5 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h5>
+                            <ul class="project-stack">
+                                <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span>Next.js 16, React 19, TypeScript</span></li>
+                                <li><span class="stack-label" data-ar="التنسيق">Styling</span><span>Tailwind CSS v4</span></li>
+                                <li><span class="stack-label" data-ar="إدارة الحالة">State</span><span>Zustand</span></li>
+                                <li><span class="stack-label" data-ar="الواجهة الخلفية">Backend</span><span>Supabase</span></li>
+                                <li><span class="stack-label" data-ar="الذكاء الاصطناعي">AI</span><span>Claude (Anthropic API)</span></li>
+                                <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="تطبيق PWA قابل للتثبيت">Installable PWA</span></li>
+                                <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Vercel</span></li>
+                            </ul>
+                            <button type="button" class="collapse-btn" aria-controls="unmasked-details" aria-describedby="unmasked-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
                         </div>
                     </div>
                 </div>
             </article>
         </div>
 
-        <div class="project-rows">
-            <article class="list-row" id="called-out" aria-labelledby="called-out-title">
-                <div class="row-head">
-                    <h3 class="project-title" id="called-out-title">Called Out</h3>
-                    <div class="project-chips">
-                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6.5 12h4M8.5 10v4M15 11h.01M17.5 13h.01"/></svg><span data-ar="لعبة">Game</span></span>
-                    </div>
-                </div>
-                <div class="row-main">
-                    <p class="project-summary" data-ar="مين أكثر واحد… ينفضح؟ النسخة الأقوى من لعبة «مين أكثر واحد…؟».">Who’s most likely to… get called out? The ultimate “who’s most likely to” game.</p>
-                    <div class="project-tags">
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Vite</span>
-                        <span>Tailwind CSS</span>
-                        <span>Firebase</span>
-                        <span>PWA</span>
-                    </div>
-                </div>
-                <div class="project-actions">
-                    <a href="https://called-out-game.web.app" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
-                    <button type="button" class="expand-btn" aria-expanded="false" aria-controls="called-out-details" aria-describedby="called-out-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                </div>
-                <div class="project-details" id="called-out-details">
-                    <div class="project-details-inner">
-                        <p class="project-description" data-ar="اجمعوا الشلّة، وأمسكوا هواتفكم، واكتشفوا ما يفكّر فيه الجميع حقًا. يفتح أحدكم غرفة، وينضم الباقون بكود الغرفة أو بمسح الـ QR، بلا تثبيت أي تطبيق وبلا حسابات. في كل جولة يظهر سؤال «مين أكثر واحد…؟» على كل الشاشات، وتصوّتون جميعًا للصديق الذي ينطبق عليه السؤال أكثر من غيره. شاهدوا الأصوات تنكشف لحظة بلحظة، وتوّجوا بطل الجولة، وفي النهاية يخرج كل لاعب بلقب يصف شخصيته، لقبٍ لم يطلبه قطّ.">Gather your crew, grab your phones, and find out what everyone really thinks. One person starts a room, everyone else joins by code or QR, no app install, no accounts. Each round, a “Who’s most likely to…” question pops up on every screen and you all vote on the friend who fits best. Watch the votes reveal live, crown the round’s winner, and at the end each player walks away with a personality title they definitely didn’t ask for.</p>
-                        <p class="project-description" data-ar="قرابة 980 سؤالًا في 10 تصنيفات. ثنائية اللغة بالكامل بالعربية والإنجليزية (مع دعم الكتابة من اليمين إلى اليسار)، ومعها موسيقى ومؤثرات صوتية وقصاصات ملوّنة تتطاير احتفالًا بالفائزين. أضفها إلى شاشتك الرئيسية لتعمل كأنها تطبيق أصلي.">~980 questions across 10 categories. Fully bilingual in English and Arabic (with right-to-left support), plus music, sound effects, and confetti for the winners. Add it to your home screen and it plays like a native app.</p>
-                        <p class="project-description" data-ar="سريعة. فوضوية. صريحة أكثر مما ينبغي بقليل. 🎤">Fast. Chaotic. A little too honest. 🎤</p>
-                        <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
-                        <ul class="project-stack">
-                            <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span data-ar="React 18 و TypeScript، وبُنيت باستخدام Vite 5">React 18 and TypeScript, built with Vite 5</span></li>
-                            <li><span class="stack-label" data-ar="التنسيق">Styling</span><span>Tailwind CSS</span></li>
-                            <li><span class="stack-label" data-ar="اللعب الجماعي">Multiplayer</span><span data-ar="Firebase Realtime Database، وكل الهواتف متزامنة لحظيًا">Firebase Realtime Database, every phone synced in real time</span></li>
-                            <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Firebase Hosting</span></li>
-                            <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="React Router، مع تقسيم الشيفرة، وتطبيق PWA قابل للتثبيت بهيكل جاهز للعمل دون اتصال">React Router, code-split, installable PWA with an offline-ready app shell</span></li>
-                            <li><span class="stack-label" data-ar="الإضافات">Extras</span><span data-ar="html5-qrcode و qrcode.react للانضمام عبر QR، و canvas-confetti للاحتفالات">html5-qrcode and qrcode.react for QR join, canvas-confetti for celebrations</span></li>
-                            <li><span class="stack-label" data-ar="اللغات">Languages</span><span data-ar="طبقة i18n مخصّصة للإنجليزية والعربية باللهجة السعودية، مع دعم كامل للكتابة من اليمين إلى اليسار">Custom i18n layer with full RTL support (English and Saudi Arabic)</span></li>
-                        </ul>
-                        <button type="button" class="collapse-btn" aria-controls="called-out-details" aria-describedby="called-out-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                    </div>
-                </div>
-            </article>
-            <article class="list-row" id="life-os" aria-labelledby="life-os-title">
-                <div class="row-head">
-                    <h3 class="project-title" id="life-os-title">Life OS</h3>
-                    <div class="project-chips">
-                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><span data-ar="تطبيق ويب">Web App</span></span>
-                    </div>
-                </div>
-                <div class="row-main">
-                    <p class="project-summary" data-ar="حوّل أهدافك إلى عادات ومهام يومية، وارتقِ بحياتك مستوى بعد مستوى مع مدرّب ذكي.">Turn your goals into daily habits and quests, and level up your life with an AI coach.</p>
-                    <div class="project-tags">
-                        <span>Next.js</span>
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Tailwind CSS</span>
-                        <span>Supabase</span>
-                        <span>Claude</span>
-                        <span>Vercel</span>
-                    </div>
-                </div>
-                <div class="project-actions">
-                    <a href="https://ibra-life-os.vercel.app" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
-                    <button type="button" class="expand-btn" aria-expanded="false" aria-controls="life-os-details" aria-describedby="life-os-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                </div>
-                <div class="project-details" id="life-os-details">
-                    <div class="project-details-inner">
-                        <p class="project-description" data-ar="يحوّل Life OS أهدافك إلى عادات ومهام يومية. وكل ما تُنجزه يكسبك نقاط خبرة، ويُبقي سلسلتك حيّة، ويرفع مستواك.">Life OS turns your goals into daily habits and quests. Every check-off earns XP, keeps your streak alive and levels you up.</p>
-                        <p class="project-description" data-ar="يكتب لك مدرّبك الذكي مهام جديدة كل يوم، ويبني خطة تمارينك وتغذيتك. ويتابع قسم «المال» مصروفاتك وفواتيرك وصافي ثروتك، ويُبقي قسم «التذكيرات» أعياد الميلاد والمواعيد أمام عينيك.">Your AI coach writes fresh quests every day and builds your workout and nutrition plan. Money tracks spending, bills and net worth, and Reminders keeps birthdays and appointments in view.</p>
-                        <p class="project-description" data-ar="بالعربية والإنجليزية، ومتزامن بين أجهزتك.">In English and Arabic, synced across your devices.</p>
-                        <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
-                        <ul class="project-stack">
-                            <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span>Next.js 14, React 18, TypeScript</span></li>
-                            <li><span class="stack-label" data-ar="التنسيق">Styling</span><span>Tailwind CSS</span></li>
-                            <li><span class="stack-label" data-ar="الواجهة الخلفية">Backend</span><span data-ar="Supabase (الحسابات، و Postgres مع أمان على مستوى الصفوف، والمزامنة السحابية)">Supabase (accounts, Postgres with row-level security, cloud sync)</span></li>
-                            <li><span class="stack-label" data-ar="الذكاء الاصطناعي">AI</span><span>Claude (Anthropic API)</span></li>
-                            <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="تطبيق PWA قابل للتثبيت">Installable PWA</span></li>
-                            <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Vercel</span></li>
-                        </ul>
-                        <button type="button" class="collapse-btn" aria-controls="life-os-details" aria-describedby="life-os-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                    </div>
-                </div>
-            </article>
-            <!-- Live Demo but no Source Code link: the repo is private, same as Life OS
-                         below, so a source link would 404 for every visitor. -->
-            <article class="list-row" id="momentum" aria-labelledby="momentum-title">
-                <div class="row-head">
-                    <h3 class="project-title" id="momentum-title">Momentum</h3>
-                    <div class="project-chips">
-                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><span data-ar="تطبيق ويب">Web App</span></span>
-                        <span class="project-outcome project-status" data-ar="قيد التنفيذ">In progress</span>
-                    </div>
-                </div>
-                <div class="row-main">
-                    <p class="project-summary" data-ar="مشاريعك ومهامك، ومساعد يتولّى عنك الأعمال الرتيبة.">Projects and tasks, with an assistant that does the busywork.</p>
-                    <div class="project-tags">
-                        <span>Next.js</span>
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Prisma</span>
-                        <span>Neon</span>
-                        <span>Vercel</span>
-                        <span>Claude</span>
-                    </div>
-                </div>
-                <div class="project-actions">
-                    <a href="https://momentum-ibra.vercel.app" class="project-link" target="_blank" rel="noopener" data-ar="عرض حي">Live Demo</a>
-                    <button type="button" class="expand-btn" aria-expanded="false" aria-controls="momentum-details" aria-describedby="momentum-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                </div>
-                <div class="project-details" id="momentum-details">
-                    <div class="project-details-inner">
-                        <p class="project-description" data-ar="أداة لإدارة المشاريع مصمّمة للفرق الصغيرة التي تنفّذ أعمالًا لعملائها. خطّط بالمراحل والمهام وحدّد مسؤولًا لكل مهمة، واعرض العمل نفسه في اللوحة أو القائمة أو المخطط الزمني أو التقويم أو لوحة المعلومات. قل للمساعد «أجّل الفواتير إلى يوم الاثنين» فيتمّ ذلك فورًا، مع إمكانية التراجع. ولكل مشروع سجلّ مستجدات خاص به، وتكتب لك ميزة «إعداد التحديثات» مسودة تقريرك. ثنائية اللغة بالكامل بالعربية والإنجليزية، وتضم 15 سمة.">A project manager for small teams doing client work. Plan with milestones, tasks and owners, and view the same work as a board, list, timeline, calendar or dashboard. Tell the assistant “Push the invoices to Monday” and it’s done, with undo. Each project keeps a thread of updates, and Prepare updates drafts your report. Fully bilingual in English and Arabic, with 15 themes.</p>
-                        <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
-                        <ul class="project-stack">
-                            <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span>Next.js 16, React 19, TypeScript</span></li>
-                            <li><span class="stack-label" data-ar="قاعدة البيانات">Database</span><span>Prisma, Neon Postgres</span></li>
-                            <li><span class="stack-label" data-ar="الذكاء الاصطناعي">AI</span><span>Claude (Anthropic API)</span></li>
-                            <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Vercel</span></li>
-                        </ul>
-                        <button type="button" class="collapse-btn" aria-controls="momentum-details" aria-describedby="momentum-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                    </div>
-                </div>
-            </article>
-            <!-- Request TestFlight, not a store link: the app is on TestFlight, not the
-                         App Store. target="_top" is load-bearing for exactly the reason the Contact
-                         page documents — this runs inside the shell's iframe, and iOS Safari drops a
-                         mailto: handed off from a subframe, so the tap would silently do nothing.
-                         _blank, which every other project link uses, would not save it. -->
-            <article class="list-row" id="ember" aria-labelledby="ember-title">
-                <div class="row-head">
-                    <h3 class="project-title" id="ember-title">Ember</h3>
-                    <div class="project-chips">
-                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><span data-ar="تطبيق iOS">iOS App</span></span>
-                        <span class="project-outcome project-status" data-ar="قيد التنفيذ">In progress</span>
-                    </div>
-                </div>
-                <div class="row-main">
-                    <p class="project-summary" data-ar="مكان هادئ تضع فيه ما تودّ العودة إليه لاحقًا: روابط ومنتجات ومقاطع وملاحظات وأماكن.">A quiet place to put down things you want to come back to later: links, products, videos, notes, places.</p>
-                    <div class="project-tags">
-                        <span>Swift</span>
-                        <span>SwiftUI</span>
-                        <span>SwiftData</span>
-                        <span>iOS</span>
-                        <span data-ar="ملحق المشاركة">Share Extension</span>
-                    </div>
-                </div>
-                <div class="project-actions">
-                    <a href="mailto:contact@ibra.technology?subject=Ember%20-%20TestFlight%20Request&amp;body=Hi%20Ibrahim%2C%0A%0AI%27d%20like%20to%20try%20Ember%20on%20TestFlight.%0A%0AApple%20ID%20email%3A%0ADevice%20%2F%20iOS%20version%3A%0A%0AThanks" class="project-link" target="_top" data-ar="طلب TestFlight">Request TestFlight</a>
-                    <button type="button" class="expand-btn" aria-expanded="false" aria-controls="ember-details" aria-describedby="ember-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                </div>
-                <div class="project-details" id="ember-details">
-                    <div class="project-details-inner">
-                        <p class="project-description" data-ar="تطبيق Ember ركن هادئ للروابط والمنتجات والمقاطع والملاحظات التي تودّ العودة إليها. احفظ من أي تطبيق عبر زر المشاركة، ويتولّى Ember تصنيف كل عنصر عنك. وكلما وضعت فيه شيئًا، ازدادت ناره الهادئة توهّجًا.">Ember is a calm place for the links, products, videos and notes you want to come back to. Save from any app with Share, and Ember sorts each one for you. A quiet fire grows as you put things down.</p>
-                        <p class="project-description" data-ar="لا حساب، ولا إعلانات، ولا تتبّع. كل شيء يبقى على جهازك.">No account, no ads, no tracking. Everything stays on your iPhone.</p>
-                        <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
-                        <ul class="project-stack">
-                            <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="تطبيق iOS أصلي بلغة Swift وإطار SwiftUI">Swift and SwiftUI, native iOS</span></li>
-                            <li><span class="stack-label" data-ar="البيانات">Data</span><span data-ar="تُحفظ عبر SwiftData على جهازك فقط">SwiftData, stored only on your iPhone</span></li>
-                            <li><span class="stack-label" data-ar="الحفظ">Saving</span><span data-ar="ملحق المشاركة في iOS">iOS Share extension</span></li>
-                            <li><span class="stack-label" data-ar="الواجهة الخلفية">Backend</span><span data-ar="لا توجد، ولا يعتمد التطبيق على أي مكتبات خارجية">None, and no third-party dependencies</span></li>
-                        </ul>
-                        <button type="button" class="collapse-btn" aria-controls="ember-details" aria-describedby="ember-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                    </div>
-                </div>
-            </article>
-            <article class="list-row" id="unmasked" aria-labelledby="unmasked-title">
-                <div class="row-head">
-                    <h3 class="project-title" id="unmasked-title">Unmasked</h3>
-                    <div class="project-chips">
-                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6.5 12h4M8.5 10v4M15 11h.01M17.5 13h.01"/></svg><span data-ar="لعبة">Game</span></span>
-                        <span class="project-outcome project-status" data-ar="قيد التنفيذ">In progress</span>
-                    </div>
-                </div>
-                <div class="row-main">
-                    <p class="project-summary" data-ar="لعبة جماعية رقمية لسحب البطاقات تساعد الناس على التواصل.">A digital card-pulling party game to help people connect.</p>
-                    <div class="project-tags">
-                        <span>Next.js</span>
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Tailwind CSS</span>
-                        <span>Supabase</span>
-                        <span>Claude</span>
-                        <span>Vercel</span>
-                    </div>
-                </div>
-                <div class="project-actions">
-                    <button type="button" class="expand-btn" aria-expanded="false" aria-controls="unmasked-details" aria-describedby="unmasked-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                </div>
-                <div class="project-details" id="unmasked-details">
-                    <div class="project-details-inner">
-                        <p class="project-description" data-ar="لعبة بطاقات حوارية للمجموعات التي تريد تجاوز الأحاديث السطحية. اسحبوا من ثلاث مجموعات بطاقات («تكسير الجليد» و«اعترافات» و«أسئلة عميقة») تضم 450 سؤالًا. مرّروا الهاتف بينكم، وتناوبوا على اللعب، ودعوا البطاقات تُشعل الأحاديث الحقيقية. ولّدوا أسئلة جديدة بالذكاء الاصطناعي، واحتفظوا بسجل لكل جلسة، والعبوا بالعربية أو الإنجليزية.">A conversation card game for groups who want to skip the small talk. Draw from three decks (Icebreakers, Confessions, and Getting Deep) across 450 questions. Pass the phone around, take turns, and let the cards spark the real conversations. Generate fresh questions with AI, track every session, and play in English or Arabic.</p>
-                        <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
-                        <ul class="project-stack">
-                            <li><span class="stack-label" data-ar="الواجهة الأمامية">Frontend</span><span>Next.js 16, React 19, TypeScript</span></li>
-                            <li><span class="stack-label" data-ar="التنسيق">Styling</span><span>Tailwind CSS v4</span></li>
-                            <li><span class="stack-label" data-ar="إدارة الحالة">State</span><span>Zustand</span></li>
-                            <li><span class="stack-label" data-ar="الواجهة الخلفية">Backend</span><span>Supabase</span></li>
-                            <li><span class="stack-label" data-ar="الذكاء الاصطناعي">AI</span><span>Claude (Anthropic API)</span></li>
-                            <li><span class="stack-label" data-ar="التطبيق">App</span><span data-ar="تطبيق PWA قابل للتثبيت">Installable PWA</span></li>
-                            <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span>Vercel</span></li>
-                        </ul>
-                        <button type="button" class="collapse-btn" aria-controls="unmasked-details" aria-describedby="unmasked-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                    </div>
-                </div>
-            </article>
-            <article class="list-row" id="online-resume" aria-labelledby="online-resume-title">
-                <div class="row-head">
-                    <h3 class="project-title" id="online-resume-title" data-ar="السيرة الذاتية الإلكترونية">Online Resume</h3>
-                    <div class="project-chips">
-                        <span class="project-type"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-ar="موقع إلكتروني">Website</span></span>
-                    </div>
-                </div>
-                <div class="row-main">
-                    <p class="project-summary" data-ar="الموقع الذي تتصفّحه الآن: سيرتي الذاتية، بنيتُها من الصفر بلغتين.">The site you’re on: my CV, built from scratch in two languages.</p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>GitHub Pages</span>
-                        <span data-ar="العربية والإنجليزية">English &amp; Arabic</span>
-                    </div>
-                </div>
-                <div class="project-actions">
-                    <span class="project-link project-link-static" data-ar="هذا الموقع">This Website</span>
-                    <button type="button" class="expand-btn" aria-expanded="false" aria-controls="online-resume-details" aria-describedby="online-resume-title"><span class="expand-more" data-ar="عرض التفاصيل">View details</span><span class="expand-less" data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                </div>
-                <div class="project-details" id="online-resume-details">
-                    <div class="project-details-inner">
-                        <p class="project-description" data-ar="سيرة ذاتية سريعة بلغتين، بُنيت دون أي إطار عمل. وعند التبديل إلى العربية، ينقلب الموقع كله ليُقرأ من اليمين إلى اليسار، حتى تأثير الآلة الكاتبة. عدّاد الخبرة يتقدّم ثانيةً بثانية، ولكل صفحة رابطها الخاص القابل للمشاركة، وملف سيرتي الذاتية وبطاقة تواصلي على بُعد نقرة واحدة.">A fast, bilingual resume with no framework behind it. Switch to Arabic and the whole site flips to right-to-left, typewriter and all. The experience counter ticks by the second, every page has its own shareable link, and the CV and contact card are one tap away.</p>
-                        <p class="project-description" data-ar="تفضّله ساكنًا؟ زرّ واحد يوقف الخلفية والحركة.">Prefer it still? One switch turns off the background and animation.</p>
-                        <h4 class="project-subhead" data-ar="التقنيات المستخدمة">Tech stack</h4>
-                        <ul class="project-stack">
-                            <li><span class="stack-label" data-ar="الأساس">Core</span><span data-ar="HTML و CSS و Vanilla JavaScript، بلا إطار عمل ولا أدوات بناء">HTML, CSS and Vanilla JavaScript, no framework, no build step</span></li>
-                            <li><span class="stack-label" data-ar="اللغات">Languages</span><span data-ar="العربية والإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار">English and Arabic, with full right-to-left support</span></li>
-                            <li><span class="stack-label" data-ar="الاستضافة">Hosting</span><span data-ar="GitHub Pages على نطاق مخصّص">GitHub Pages, on a custom domain</span></li>
-                        </ul>
-                        <button type="button" class="collapse-btn" aria-controls="online-resume-details" aria-describedby="online-resume-title"><span data-ar="إظهار أقل">Show less</span><span class="expand-chevron" aria-hidden="true">▾</span></button>
-                    </div>
-                </div>
-            </article>
-        </div>
         </section>
 
     </div>

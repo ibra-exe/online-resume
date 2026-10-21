@@ -4812,8 +4812,7 @@ html[lang="ar"] .project-type {
 
 /* Surfaces: the same deep purple panel as every card on the site. */
 .work-list,
-.showcase-item,
-.project-rows {
+.showcase-item {
     background-color: var(--surface);
     border: 1px solid var(--surface-border);
     border-radius: 8px;
@@ -4937,48 +4936,23 @@ html[lang="ar"] .project-type {
     margin-top: 14px;
 }
 
-/* The rest, one row each */
-.project-rows {
-    margin-top: 16px;
+/* Personal Projects come in two groups */
+.group-heading {
+    margin: 4px 0 14px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text-color);
 }
 
-.list-row {
-    display: grid;
-    gap: 10px;
-    padding: 20px;
+.showcase + .group-heading {
+    margin-top: 48px;
 }
 
-.list-row + .list-row {
-    border-top: 1px solid var(--surface-border);
-}
-
-.row-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
-}
-
-.row-head .project-title {
-    margin: 0;
-    font-size: 1.15rem;
-}
-
-.row-head .project-chips {
-    margin: 0;
-}
-
-.row-main .project-summary {
-    margin: 0;
-    opacity: 1;
-}
-
-.row-main .project-tags {
-    margin-top: 10px;
-}
-
-.list-row > .project-details {
-    grid-column: 1 / -1;
+/* No screenshot yet: the text takes the panel, at a readable measure. */
+.showcase-item.no-shot .showcase-body > p {
+    max-width: 68ch;
 }
 
 /* Links and the details button sit together; the link stays the filled action. */
@@ -4988,10 +4962,6 @@ html[lang="ar"] .project-type {
     align-items: center;
     gap: 10px 20px;
     margin-top: 16px;
-}
-
-.list-row > .project-actions {
-    margin-top: 2px;
 }
 
 .project-actions .project-link,
@@ -5160,25 +5130,8 @@ html[lang="ar"] .stack-label {
         grid-row: 1;
     }
 
-    /* fixed action column, so the middle column starts at the same x on every row
-       whether the button says Live Demo or Request TestFlight */
-    .list-row {
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.55fr) 11.5rem;
-        align-items: start;
-        column-gap: 32px;
-        padding: 24px 32px;
-    }
-
-    .row-head {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .list-row > .project-actions {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 10px;
-        margin-top: 0;
+    .showcase-item.no-shot {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -5202,8 +5155,7 @@ html[lang="ar"] .stack-label {
         font-size: 0.9rem;
     }
 
-    .work-row,
-    .list-row {
+    .work-row {
         padding: 18px 16px;
     }
 
