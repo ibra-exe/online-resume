@@ -4814,7 +4814,7 @@ html[lang="ar"] .project-type {
 }
 
 /* Surfaces: the same deep purple panel as every card on the site. */
-.work-list,
+.work-row,
 .showcase-item {
     background-color: var(--surface);
     border: 1px solid var(--surface-border);
@@ -4838,15 +4838,17 @@ html[lang="ar"] .project-type {
     margin-top: 18px;
 }
 
-/* Work rows */
+/* Work projects: a panel each, 16px apart, the same rhythm as the strategy card
+   above them and the personal projects below. */
+.work-list {
+    display: grid;
+    gap: 16px;
+}
+
 .work-row {
     display: grid;
     gap: 14px;
     padding: 22px 20px;
-}
-
-.work-row + .work-row {
-    border-top: 1px solid var(--surface-border);
 }
 
 .work-row .project-title {
