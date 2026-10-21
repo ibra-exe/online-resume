@@ -5121,7 +5121,9 @@ html[lang="ar"] .project-actions .project-link.project-link-static {
    tall; cap it so the text that follows stays close. */
 @media screen and (min-width: 600px) and (max-width: 999px) {
     .showcase-shot {
+        width: 100%;
         max-width: 560px;
+        margin-inline: auto;          /* centred above the text, not hung on one side */
     }
 }
 
