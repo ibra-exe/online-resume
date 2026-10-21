@@ -5141,11 +5141,23 @@ html[lang="ar"] .stack-label {
         padding: 28px 32px;
     }
 
+    /* Text first, picture after: the grid's columns follow the reading direction,
+       so it is text left / picture right in English and the mirror in Arabic. */
     .showcase-item {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
         align-items: start;
         gap: 36px;
         padding: 24px;
+    }
+
+    .showcase-body {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .showcase-shot {
+        grid-column: 2;
+        grid-row: 1;
     }
 
     /* fixed action column, so the middle column starts at the same x on every row
