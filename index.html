@@ -271,7 +271,6 @@
             function revealFrame() {
                 if (!pendingReveal) return;
                 pendingReveal = false;
-                document.documentElement.classList.remove("frame-modal");
                 clearTimeout(safetyTimer);
                 frame.classList.remove("is-leaving", "is-entering");
                 void frame.offsetWidth;            // restart the entrance animation
@@ -313,7 +312,9 @@
                 PAGES.forEach(function (p) {
                     if (p !== currentPage) fetch(p + ".html", { credentials: "same-origin" }).catch(function () {});
                 });
-                ["profile-thobe", "logo-neom", "logo-tokyo", "logo-cuore", "logo-misk", "logo-crystal"].forEach(function (f) {
+                ["profile-thobe", "logo-neom", "logo-tokyo", "logo-cuore", "logo-misk", "logo-crystal",
+                 "shot-holocron", "shot-pixelator", "shot-swift", "shot-called-out", "shot-online-resume",
+                 "shot-momentum", "shot-life-os", "shot-ember", "shot-unmasked"].forEach(function (f) {
                     new Image().src = "files/" + f + ".webp";
                 });
                 // The Latin faces of the two families the pages use (and Cairo's
@@ -404,6 +405,8 @@
                 if (history_mode) {
                     const q = new URLSearchParams(location.search);
                     if (page === "home") q.delete("page"); else q.set("page", page);
+                    // ?project= points at one project on Projects; it means nothing elsewhere
+                    if (page !== "projects") q.delete("project");
                     const qs = q.toString();
                     history[history_mode](
                         { page: page },
@@ -426,13 +429,6 @@
             // Honour ?page= on arrival (the iframe's hardcoded src covers no-JS).
             // Instant: the frame is already hidden, so there is nothing to fade out.
             applyPage(pageFromUrl(), "replaceState", true);
-
-            // Projects opens its details in a dialog inside the frame; dim the bar and
-            // footer around it. Same-origin messages only.
-            window.addEventListener("message", function (e) {
-                if (e.origin !== location.origin || !e.data || e.data.type !== "project-dialog") return;
-                document.documentElement.classList.toggle("frame-modal", !!e.data.open);
-            });
 
             // Normally the page has already been revealed by its ready signal; this
             // covers a page that never sends one.
