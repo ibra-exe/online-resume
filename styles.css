@@ -5270,6 +5270,22 @@ footer {
     backdrop-filter: blur(8px);
 }
 
+/* Phones hide the footer and pin the nav to the bottom as a tab bar, which had the
+   footer's old solid purple. It gets the same dark glass as the top bar; the page
+   you are on is a soft purple tile (as in the Experience list) instead of a
+   glowing one. */
+@media screen and (max-width: 600px) {
+    .navbar {
+        background: rgba(2, 0, 4, 0.55);
+        border-top: 1px solid rgba(183, 102, 255, 0.14);
+    }
+
+    .navbar a[aria-current="page"] {
+        background-color: rgba(183, 102, 255, 0.16);
+        box-shadow: none;
+    }
+}
+
 /* Experience below 1000px, where the stacked timeline shows: the older phone rules
    set job bullets at 12.8-14.4px. Running text is 16px, as on Projects; the role,
    dates and place step down from the company name so the order still reads. */
