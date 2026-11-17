@@ -609,6 +609,28 @@
         (function () {
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+            /* On a phone each personal project's first paragraph waits behind "View
+               details" with the rest, so a closed project is its picture, name, one
+               line and tags, and the page is about a sixth shorter. Wider screens keep
+               it beside the picture. The paragraph is moved, not copied: one copy of
+               the text for the language switch, and no-script visitors keep it where
+               it is. */
+            const phone = window.matchMedia('(max-width: 600px)');
+            const leads = [];
+            document.querySelectorAll('.showcase-body').forEach(function (body) {
+                const lead = body.querySelector(':scope > .project-description');
+                const inner = body.querySelector('.project-details-inner');
+                if (lead && inner) leads.push({ lead: lead, before: lead.previousElementSibling, inner: inner });
+            });
+            function placeLeads() {
+                leads.forEach(function (l) {
+                    if (phone.matches) l.inner.insertBefore(l.lead, l.inner.firstChild);
+                    else l.before.after(l.lead);
+                });
+            }
+            placeLeads();
+            phone.addEventListener('change', placeLeads);
+
             function setOpen(item, open) {
                 const btn = item.querySelector('.expand-btn');
                 const details = item.querySelector('.project-details');

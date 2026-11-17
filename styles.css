@@ -4341,8 +4341,7 @@ html[lang="ar"] .project-feature-card .feature-vision {
 }
 
 /* ---- 8. Contact: two panels, centred in the space the shell gives it ----
-   The kicker spans both columns, so the two columns start together at the heading.
-   They also share a height: the action buttons sit at the bottom of the left column
+   The two columns start together at the heading. They also share a height: the action buttons sit at the bottom of the left column
    and the channel rows share out the right one, so the bottom of the buttons and the
    bottom of the last channel land on the same line whichever side has more text. */
 .contact-container.contact-v2 {
@@ -4357,17 +4356,6 @@ html[lang="ar"] .project-feature-card .feature-vision {
     padding: 32px 28px;
 }
 
-.contact-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-    margin: 0 0 16px;           /* the heading below is trimmed to its cap height */
-    grid-column: 1 / -1;
-}
-
 .contact-lead {
     display: flex;
     flex-direction: column;
@@ -4375,14 +4363,6 @@ html[lang="ar"] .project-feature-card .feature-vision {
 
 .contact-lead .contact-actions {
     margin-top: auto;
-}
-
-/* Letter-spacing pulls Arabic letters apart and breaks the joins between them. */
-html[lang="ar"] .contact-kicker {
-    font-family: var(--font-main);
-    font-size: 0.82rem;
-    letter-spacing: 0;
-    text-transform: none;
 }
 
 /* text-box trims the line box to the cap height, so the top of the letters, not
@@ -5242,5 +5222,115 @@ html[lang="ar"] .project-actions .project-link.project-link-static {
     article.is-target {
         animation: none;
         outline-color: var(--accent);
+    }
+}
+
+/* ---- 13. Site polish: phones first, one heading scale, quieter chrome ---- */
+
+/* One heading scale. Each page's title is 40px on laptops and 28px on phones;
+   the two Projects section titles sit a step below at 32px and 24px, with no rule
+   under them (the space before the subtitle does that job). */
+.about-v2 .about-heading,
+.experience-container .exp-heading,
+.contact-v2 .contact-heading {
+    font-size: 2.5rem;
+}
+
+.projects-section .projects-section-title {
+    font-size: 2rem;
+    margin-bottom: 6px;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+@media screen and (max-width: 600px) {
+    .about-v2 .about-heading,
+    .experience-container .exp-heading,
+    .contact-v2 .contact-heading {
+        font-size: 1.75rem;
+    }
+
+    .projects-section .projects-section-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Home: a two-line stat label splits evenly instead of leaving one word ("run",
+   "Award") alone on the second line. */
+.stat-label {
+    text-wrap: balance;
+}
+
+/* The footer matches the top bar: the same near-black glass and hairline, so the
+   page sits between two quiet bands instead of under a solid purple one. */
+footer {
+    background-color: rgba(2, 0, 4, 0.35);
+    border-top: 1px solid rgba(183, 102, 255, 0.14);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* Experience below 1000px, where the stacked timeline shows: the older phone rules
+   set job bullets at 12.8-14.4px. Running text is 16px, as on Projects; the role,
+   dates and place step down from the company name so the order still reads. */
+@media screen and (max-width: 999px) {
+    .experience-container .company {
+        font-size: 1.25rem;
+    }
+
+    .experience-container .position {
+        font-size: 1.05rem;
+        line-height: 1.35;
+    }
+
+    .experience-container .period,
+    .experience-container .location,
+    .experience-container .company-tenure {
+        font-size: 0.875rem;
+    }
+
+    .experience-container .description {
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .experience-container .expand-btn {
+        font-size: 0.85rem;
+    }
+}
+
+/* "View details" is a text link; where the pointer is a finger it gets a 44px
+   target without changing the look (the same rule as Projects). The 44px box
+   already holds the old top margin's air, so the margin goes. */
+@media (pointer: coarse) {
+    .experience-container .expand-btn {
+        min-height: 44px;
+        margin-top: 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    /* Home: the counter's YEARS, MONTHS... labels were 9px. */
+    .seg-unit {
+        font-size: 0.7rem;
+    }
+
+    /* Value beside label: the value column is as wide as "5,000+", so the three
+       labels still start on one line. */
+    .stat:not(.stat-experience) .stat-value {
+        min-width: 3.25em;
+        flex-shrink: 0;
+    }
+
+    /* Contact: label above value, so "Based in" and the three cities each keep to
+       one line instead of breaking across two beside each other. */
+    .contact-facts div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    .contact-facts dd {
+        text-align: start;
     }
 }
